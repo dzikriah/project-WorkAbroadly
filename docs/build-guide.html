@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkAbroadly - Step-by-Step Build Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* Tab System */
+        .tab-container {
+            margin: 30px 0;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 3px solid #e5e7eb;
+            margin-bottom: 30px;
+            gap: 5px;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #6b7280;
+        }
+
+        .tab:hover {
+            background: #e5e7eb;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .tab.backend.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .tab.frontend.active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Accordion System */
+        .accordion {
+            margin: 20px 0;
+        }
+
+        .accordion-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #3b82f6;
+        }
+
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .accordion-header h3 {
+            color: #1e3a8a;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .accordion-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+            color: #3b82f6;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 2000px;
+        }
+
+        .accordion-body {
+            padding: 30px;
+            background: white;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .code-language {
+            color: #60a5fa;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .copy-btn {
+            background: #374151;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #4b5563;
+        }
+
+        pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .keyword { color: #60a5fa; }
+        .string { color: #34d399; }
+        .comment { color: #9ca3af; }
+        .function { color: #fbbf24; }
+        .variable { color: #a78bfa; }
+
+        /* Folder Tree */
+        .folder-tree {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .folder-tree .folder {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .folder-tree .file {
+            color: #6b7280;
+        }
+
+        .folder-tree .important {
+            color: #059669;
+            font-weight: bold;
+        }
+
+        .folder-tree ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .folder-tree li {
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .folder-tree li::before {
+            content: '├──';
+            position: absolute;
+            left: -20px;
+            color: #9ca3af;
+        }
+
+        .folder-tree li:last-child::before {
+            content: '└──';
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: #eff6ff;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 5px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .danger-box {
+            background: #fee2e2;
+            border-left: 5px solid #ef4444;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .checklist h4 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .checklist-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f9fafb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #eff6ff;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #3b82f6;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .checklist-item.checked .checkbox {
+            background: #10b981;
+            border-color: #10b981;
+        }
+
+        /* Command Examples */
+        .command {
+            background: #1f2937;
+            color: #34d399;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .command::before {
+            content: '$';
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        /* Installation Steps */
+        .install-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .install-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .install-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .install-card h4 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* Requirements */
+        .requirements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .requirement-item {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3b82f6;
+        }
+
+        .requirement-item h4 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .requirement-item p {
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2.2em;
+            color: #1e3a8a;
+            margin: 40px 0 30px 0;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Tips */
+        .tip {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .tip strong {
+            color: #d97706;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .section-title {
+                font-size: 1.5em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+
+            .requirements {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WorkAbroadly</h1>
+            <p>Complete Step-by-Step Build Guide</p>
+            <p style="font-size: 0.9em; opacity: 0.8; margin-top: 10px;">From Zero to Deployment</p>
+        </header>
+
+        <div class="content">
+            <!-- Prerequisites -->
+            <section>
+                <h2 class="section-title">
+                    <span>📋</span>
+                    Prerequisites & Requirements
+                </h2>
+
+                <div class="info-box">
+                    <strong>What You'll Learn:</strong>
+                    <p>This guide will walk you through building WorkAbroadly from scratch, including backend API setup, frontend development, database configuration, and deployment.</p>
+                </div>
+
+                <div class="requirements">
+                    <div class="requirement-item">
+                        <h4>Node.js</h4>
+                        <p>v18.0 or higher</p>
+                    </div>
+                    <div class="requirement-item">
+                        <h4>npm/pnpm</h4>
+                        <p>Latest version</p>
+                    </div>
+                    <div class="requirement-item">
+                        <h4>MongoDB</h4>
+                        <p>Atlas account (free)</p>
+                    </div>
+                    <div class="requirement-item">
+                        <h4>Git</h4>
+                        <p>Version control</p>
+                    </div>
+                    <div class="requirement-item">
+                        <h4>Code Editor</h4>
+                        <p>VS Code recommended</p>
+                    </div>
+                    <div class="requirement-item">
+                        <h4>Google Account</h4>
+                        <p>For OAuth setup</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Important:</strong>
+                    <p>Make sure you have basic knowledge of TypeScript, React, and Node.js before starting. This guide assumes familiarity with these technologies.</p>
+                </div>
+            </section>
+
+            <!-- Main Tab System -->
+            <section>
+                <h2 class="section-title">
+                    <span>🚀</span>
+                    Build Instructions
+                </h2>
+
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab backend active" onclick="switchTab('backend')">
+                            🔷 Backend (Express.js)
+                        </button>
+                        <button class="tab frontend" onclick="switchTab('frontend')">
+                            🟢 Frontend (Next.js)
+                        </button>
+                        <button class="tab" onclick="switchTab('deployment')">
+                            🚀 Deployment
+                        </button>
+                    </div>
+
+                    <!-- Backend Tab Content -->
+                    <div id="backend" class="tab-content active">
+                        <div class="success-box">
+                            <strong>Backend Stack:</strong> Express.js + TypeScript + MongoDB + Passport.js + JWT
+                        </div>
+
+                        <!-- Backend Accordions -->
+                        <div class="accordion">
+                            <!-- Step 1: Project Setup -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">1</span>
+                                        Project Setup & Initialization
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Create Backend Directory</h4>
+
+                                        <div class="command">mkdir workabroadly && cd workabroadly</div>
+                                        <div class="command">mkdir backend && cd backend</div>
+                                        <div class="command">npm init -y</div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Install Dependencies</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">bash</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="comment"># Core dependencies</span>
+npm install express cors dotenv mongoose
+
+<span class="comment"># Authentication</span>
+npm install passport passport-google-oauth20 jsonwebtoken bcrypt express-session
+
+<span class="comment"># Utilities</span>
+npm install openai uuid
+
+<span class="comment"># TypeScript & Dev Dependencies</span>
+npm install -D typescript ts-node tsx @types/node @types/express @types/cors @types/passport @types/passport-google-oauth20 @types/jsonwebtoken @types/bcrypt @types/express-session</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">TypeScript Configuration</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">tsconfig.json</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre>{
+  <span class="string">"compilerOptions"</span>: {
+    <span class="string">"target"</span>: <span class="string">"ES2020"</span>,
+    <span class="string">"module"</span>: <span class="string">"commonjs"</span>,
+    <span class="string">"lib"</span>: [<span class="string">"ES2020"</span>],
+    <span class="string">"outDir"</span>: <span class="string">"./dist"</span>,
+    <span class="string">"rootDir"</span>: <span class="string">"./src"</span>,
+    <span class="string">"strict"</span>: <span class="keyword">true</span>,
+    <span class="string">"esModuleInterop"</span>: <span class="keyword">true</span>,
+    <span class="string">"skipLibCheck"</span>: <span class="keyword">true</span>,
+    <span class="string">"resolveJsonModule"</span>: <span class="keyword">true</span>
+  },
+  <span class="string">"include"</span>: [<span class="string">"src/**/*"</span>],
+  <span class="string">"exclude"</span>: [<span class="string">"node_modules"</span>]
+}</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Folder Structure</h4>
+
+                                        <div class="folder-tree">
+                                            <ul>
+                                                <li><span class="folder">backend/</span>
+                                                    <ul>
+                                                        <li><span class="folder">src/</span>
+                                                            <ul>
+                                                                <li><span class="folder">config/</span>
+                                                                    <ul>
+                                                                        <li><span class="important">db.ts</span></li>
+                                                                        <li><span class="important">passport.ts</span></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><span class="folder">controllers/</span>
+                                                                    <ul>
+                                                                        <li><span class="file">authController.ts</span></li>
+                                                                        <li><span class="file">chatController.ts</span></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><span class="folder">middleware/</span>
+                                                                    <ul>
+                                                                        <li><span class="important">auth.ts</span></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><span class="folder">models/</span>
+                                                                    <ul>
+                                                                        <li><span class="important">User.ts</span></li>
+                                                                        <li><span class="file">ChatSession.ts</span></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><span class="folder">routes/</span>
+                                                                    <ul>
+                                                                        <li><span class="file">authRoutes.ts</span></li>
+                                                                        <li><span class="file">chatRoutes.ts</span></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><span class="important">server.ts</span></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><span class="file">package.json</span></li>
+                                                        <li><span class="file">tsconfig.json</span></li>
+                                                        <li><span class="important">.env</span></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="tip">
+                                            <strong>💡 Pro Tip:</strong>
+                                            Create the folder structure first using: <code>mkdir -p src/{config,controllers,middleware,models,routes}</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Database Configuration -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">2</span>
+                                        Database Configuration (MongoDB)
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Create MongoDB Atlas Account</h4>
+
+                                        <div class="checklist">
+                                            <h4>Setup Checklist:</h4>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Sign up at mongodb.com/cloud/atlas</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Create a new cluster (free tier M0)</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Create database user with password</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Whitelist IP address (0.0.0.0/0 for development)</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Get connection string</span>
+                                            </div>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Database Connection File</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">src/config/db.ts</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">import</span> mongoose <span class="keyword">from</span> <span class="string">"mongoose"</span>;
+
+<span class="keyword">export const</span> <span class="function">connectDB</span> = <span class="keyword">async</span> () => {
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> conn = <span class="keyword">await</span> mongoose.<span class="function">connect</span>(process.env.<span class="variable">MONGODB_URI</span>!);
+
+    console.<span class="function">log</span>(<span class="string">`✅ MongoDB Connected: ${conn.connection.host}`</span>);
+  } <span class="keyword">catch</span> (error) {
+    console.<span class="function">error</span>(<span class="string">"❌ MongoDB connection error:"</span>, error);
+    process.<span class="function">exit</span>(1);
+  }
+};</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">User Model</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">src/models/User.ts</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">import</span> mongoose, { Document, Schema } <span class="keyword">from</span> <span class="string">"mongoose"</span>;
+
+<span class="keyword">export interface</span> <span class="variable">IUser</span> <span class="keyword">extends</span> Document {
+  googleId?: <span class="keyword">string</span>;
+  email: <span class="keyword">string</span>;
+  name: <span class="keyword">string</span>;
+  picture?: <span class="keyword">string</span>;
+  credits: <span class="keyword">number</span>;
+  hasCompletedOnboarding?: <span class="keyword">boolean</span>;
+  targetCountry?: <span class="keyword">string</span>;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+<span class="keyword">const</span> UserSchema = <span class="keyword">new</span> Schema&lt;IUser&gt;(
+  {
+    googleId: { type: <span class="keyword">String</span>, unique: <span class="keyword">true</span>, sparse: <span class="keyword">true</span> },
+    email: { type: <span class="keyword">String</span>, required: <span class="keyword">true</span>, unique: <span class="keyword">true</span> },
+    name: { type: <span class="keyword">String</span>, required: <span class="keyword">true</span> },
+    picture: { type: <span class="keyword">String</span> },
+    credits: { type: <span class="keyword">Number</span>, default: 50, min: 0 },
+    hasCompletedOnboarding: { type: <span class="keyword">Boolean</span>, default: <span class="keyword">false</span> },
+    targetCountry: { type: <span class="keyword">String</span> }
+  },
+  { timestamps: <span class="keyword">true</span> }
+);
+
+<span class="keyword">export default</span> mongoose.<span class="function">model</span>&lt;IUser&gt;(<span class="string">"User"</span>, UserSchema);</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Authentication -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">3</span>
+                                        Google OAuth & JWT Authentication
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Get Google OAuth Credentials</h4>
+
+                                        <div class="checklist">
+                                            <h4>Setup Checklist:</h4>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Go to console.cloud.google.com</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Create new project or select existing</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Enable Google+ API</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Create OAuth 2.0 credentials</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Add authorized redirect URI: http://localhost:3010/auth/google/callback</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Copy Client ID and Client Secret</span>
+                                            </div>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Passport Configuration</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">src/config/passport.ts</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">import</span> passport <span class="keyword">from</span> <span class="string">"passport"</span>;
+<span class="keyword">import</span> { Strategy <span class="keyword">as</span> GoogleStrategy } <span class="keyword">from</span> <span class="string">"passport-google-oauth20"</span>;
+<span class="keyword">import</span> User <span class="keyword">from</span> <span class="string">"../models/User"</span>;
+
+passport.<span class="function">use</span>(
+  <span class="keyword">new</span> <span class="function">GoogleStrategy</span>(
+    {
+      clientID: process.env.<span class="variable">GOOGLE_CLIENT_ID</span>!,
+      clientSecret: process.env.<span class="variable">GOOGLE_CLIENT_SECRET</span>!,
+      callbackURL: process.env.<span class="variable">GOOGLE_CALLBACK_URL</span>!
+    },
+    <span class="keyword">async</span> (accessToken, refreshToken, profile, done) => {
+      <span class="keyword">const</span> email = profile.emails?.[0]?.value;
+
+      <span class="keyword">if</span> (!email) {
+        <span class="keyword">return</span> <span class="function">done</span>(<span class="keyword">new</span> Error(<span class="string">"No email from Google"</span>), <span class="keyword">undefined</span>);
+      }
+
+      <span class="keyword">try</span> {
+        <span class="keyword">const</span> user = <span class="keyword">await</span> User.<span class="function">findOneAndUpdate</span>(
+          { email },
+          {
+            $set: {
+              name: profile.displayName,
+              email,
+              picture: profile.photos?.[0]?.value,
+              googleId: profile.id
+            }
+          },
+          { upsert: <span class="keyword">true</span>, new: <span class="keyword">true</span>, setDefaultsOnInsert: <span class="keyword">true</span> }
+        );
+
+        <span class="keyword">return</span> <span class="function">done</span>(<span class="keyword">null</span>, user);
+      } <span class="keyword">catch</span> (error) {
+        <span class="keyword">return</span> <span class="function">done</span>(error, <span class="keyword">undefined</span>);
+      }
+    }
+  )
+);
+
+passport.<span class="function">serializeUser</span>((user: any, done) => {
+  <span class="function">done</span>(<span class="keyword">null</span>, user._id);
+});
+
+passport.<span class="function">deserializeUser</span>(<span class="keyword">async</span> (id: string, done) => {
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> user = <span class="keyword">await</span> User.<span class="function">findById</span>(id);
+    <span class="function">done</span>(<span class="keyword">null</span>, user);
+  } <span class="keyword">catch</span> (error) {
+    <span class="function">done</span>(error, <span class="keyword">null</span>);
+  }
+});
+
+<span class="keyword">export default</span> passport;</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">JWT Middleware</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">src/middleware/auth.ts</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">import</span> { Request, Response, NextFunction } <span class="keyword">from</span> <span class="string">"express"</span>;
+<span class="keyword">import</span> jwt <span class="keyword">from</span> <span class="string">"jsonwebtoken"</span>;
+<span class="keyword">import</span> User <span class="keyword">from</span> <span class="string">"../models/User"</span>;
+
+<span class="keyword">export const</span> <span class="function">authenticateToken</span> = <span class="keyword">async</span> (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> authHeader = req.headers.authorization;
+    <span class="keyword">const</span> token = authHeader?.split(<span class="string">" "</span>)[1];
+
+    <span class="keyword">if</span> (!token) {
+      <span class="keyword">return</span> res.status(401).<span class="function">json</span>({ error: <span class="string">"Access token required"</span> });
+    }
+
+    <span class="keyword">const</span> decoded = jwt.<span class="function">verify</span>(token, process.env.<span class="variable">JWT_SECRET</span>!) <span class="keyword">as</span> {
+      id: <span class="keyword">string</span>;
+      email: <span class="keyword">string</span>;
+      name: <span class="keyword">string</span>;
+    };
+
+    <span class="keyword">const</span> user = <span class="keyword">await</span> User.<span class="function">findById</span>(decoded.id);
+
+    <span class="keyword">if</span> (!user) {
+      <span class="keyword">return</span> res.status(401).<span class="function">json</span>({ error: <span class="string">"User not found"</span> });
+    }
+
+    req.user = {
+      id: user.id,
+      email: user.email,
+      name: user.name
+    };
+
+    <span class="function">next</span>();
+  } <span class="keyword">catch</span> (error) {
+    <span class="keyword">return</span> res.status(403).<span class="function">json</span>({ error: <span class="string">"Invalid token"</span> });
+  }
+};</pre>
+                                        </div>
+
+                                        <div class="warning-box">
+                                            <strong>Security Note:</strong>
+                                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                                <li>Never expose JWT_SECRET in code</li>
+                                                <li>Use strong, random secrets (minimum 32 characters)</li>
+                                                <li>Set token expiration (e.g., 7 days)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Express Server -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">4</span>
+                                        Express Server Setup
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Main Server File</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">src/server.ts</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">import</span> express <span class="keyword">from</span> <span class="string">"express"</span>;
+<span class="keyword">import</span> cors <span class="keyword">from</span> <span class="string">"cors"</span>;
+<span class="keyword">import</span> dotenv <span class="keyword">from</span> <span class="string">"dotenv"</span>;
+<span class="keyword">import</span> session <span class="keyword">from</span> <span class="string">"express-session"</span>;
+<span class="keyword">import</span> passport <span class="keyword">from</span> <span class="string">"./config/passport"</span>;
+<span class="keyword">import</span> { connectDB } <span class="keyword">from</span> <span class="string">"./config/db"</span>;
+<span class="keyword">import</span> chatRoutes <span class="keyword">from</span> <span class="string">"./routes/chatRoutes"</span>;
+<span class="keyword">import</span> authRoutes <span class="keyword">from</span> <span class="string">"./routes/authRoutes"</span>;
+
+dotenv.<span class="function">config</span>();
+<span class="function">connectDB</span>();
+
+<span class="keyword">const</span> app = <span class="function">express</span>();
+<span class="keyword">const</span> PORT = process.env.PORT || 3010;
+
+<span class="comment">// Middleware</span>
+app.<span class="function">use</span>(<span class="function">cors</span>({
+  origin: process.env.<span class="variable">FRONTEND_URL</span>,
+  credentials: <span class="keyword">true</span>
+}));
+app.<span class="function">use</span>(express.<span class="function">json</span>());
+
+<span class="comment">// Session</span>
+app.<span class="function">use</span>(<span class="function">session</span>({
+  secret: process.env.<span class="variable">SESSION_SECRET</span>!,
+  resave: <span class="keyword">false</span>,
+  saveUninitialized: <span class="keyword">false</span>,
+  cookie: { secure: process.env.NODE_ENV === <span class="string">"production"</span> }
+}));
+
+<span class="comment">// Passport</span>
+app.<span class="function">use</span>(passport.<span class="function">initialize</span>());
+app.<span class="function">use</span>(passport.<span class="function">session</span>());
+
+<span class="comment">// Routes</span>
+app.<span class="function">use</span>(<span class="string">"/auth"</span>, authRoutes);
+app.<span class="function">use</span>(<span class="string">"/api/chat"</span>, chatRoutes);
+
+<span class="comment">// Health check</span>
+app.<span class="function">get</span>(<span class="string">"/health"</span>, (req, res) => {
+  res.<span class="function">json</span>({ status: <span class="string">"ok"</span> });
+});
+
+app.<span class="function">listen</span>(PORT, () => {
+  console.<span class="function">log</span>(<span class="string">`🚀 Server running on http://localhost:${PORT}`</span>);
+});</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Environment Variables</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">.env</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="comment"># Database</span>
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/workabroadly
+
+<span class="comment"># Authentication</span>
+JWT_SECRET=your-super-secret-jwt-key-minimum-32-characters
+SESSION_SECRET=your-session-secret-key
+
+<span class="comment"># Google OAuth</span>
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+GOOGLE_CALLBACK_URL=http://localhost:3010/auth/google/callback
+
+<span class="comment"># OpenAI</span>
+OPENAI_API_KEY=sk-your-openai-api-key
+
+<span class="comment"># Frontend</span>
+FRONTEND_URL=http://localhost:3000
+
+<span class="comment"># Server</span>
+PORT=3010
+NODE_ENV=development</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Package.json Scripts</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">package.json</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="string">"scripts"</span>: {
+  <span class="string">"dev"</span>: <span class="string">"tsx watch src/server.ts"</span>,
+  <span class="string">"build"</span>: <span class="string">"tsc"</span>,
+  <span class="string">"start"</span>: <span class="string">"node dist/server.js"</span>
+}</pre>
+                                        </div>
+
+                                        <div class="success-box">
+                                            <strong>✅ Test Your Backend:</strong>
+                                            <div class="command" style="margin-top: 10px;">npm run dev</div>
+                                            <p style="margin-top: 10px;">Visit http://localhost:3010/health - you should see <code>{"status":"ok"}</code></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 5: AI Chat Integration -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">5</span>
+                                        OpenAI Chat Integration
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Chat Controller</h4>
+
+                                        <div class="info-box">
+                                            <strong>What this does:</strong>
+                                            <p>Handles chat messages, integrates with OpenAI GPT-4, manages conversation history, and deducts user credits.</p>
+                                        </div>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">src/controllers/chatController.ts (simplified)</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">import</span> OpenAI <span class="keyword">from</span> <span class="string">"openai"</span>;
+<span class="keyword">import</span> User <span class="keyword">from</span> <span class="string">"../models/User"</span>;
+<span class="keyword">import</span> ChatSession <span class="keyword">from</span> <span class="string">"../models/ChatSession"</span>;
+
+<span class="keyword">const</span> openai = <span class="keyword">new</span> <span class="function">OpenAI</span>({
+  apiKey: process.env.<span class="variable">OPENAI_API_KEY</span>
+});
+
+<span class="keyword">export const</span> <span class="function">handleChatMessage</span> = <span class="keyword">async</span> (req, res) => {
+  <span class="keyword">const</span> { message, sessionId, aiPersona } = req.body;
+  <span class="keyword">const</span> userId = req.user.id;
+
+  <span class="comment">// Get user and check credits</span>
+  <span class="keyword">const</span> user = <span class="keyword">await</span> User.<span class="function">findById</span>(userId);
+
+  <span class="keyword">if</span> (user.credits < 1) {
+    <span class="keyword">return</span> res.status(403).<span class="function">json</span>({
+      error: <span class="string">"Insufficient credits"</span>
+    });
+  }
+
+  <span class="comment">// Get or create chat session</span>
+  <span class="keyword">let</span> session = <span class="keyword">await</span> ChatSession.<span class="function">findOne</span>({ sessionId });
+
+  <span class="keyword">if</span> (!session) {
+    session = <span class="keyword">await</span> ChatSession.<span class="function">create</span>({
+      userId,
+      sessionId,
+      aiPersona,
+      messages: []
+    });
+  }
+
+  <span class="comment">// Add user message to history</span>
+  session.messages.<span class="function">push</span>({ role: <span class="string">"user"</span>, content: message });
+
+  <span class="comment">// Call OpenAI</span>
+  <span class="keyword">const</span> completion = <span class="keyword">await</span> openai.chat.completions.<span class="function">create</span>({
+    model: <span class="string">"gpt-4"</span>,
+    messages: [
+      { role: <span class="string">"system"</span>, content: <span class="function">getSystemPrompt</span>(aiPersona) },
+      ...session.messages
+    ]
+  });
+
+  <span class="keyword">const</span> aiResponse = completion.choices[0].message.content;
+
+  <span class="comment">// Save AI response</span>
+  session.messages.<span class="function">push</span>({ role: <span class="string">"assistant"</span>, content: aiResponse });
+  <span class="keyword">await</span> session.<span class="function">save</span>();
+
+  <span class="comment">// Deduct credits</span>
+  user.credits -= 1;
+  <span class="keyword">await</span> user.<span class="function">save</span>();
+
+  res.<span class="function">json</span>({
+    message: aiResponse,
+    credits: user.credits
+  });
+};</pre>
+                                        </div>
+
+                                        <div class="tip">
+                                            <strong>💡 AI Personas:</strong>
+                                            WorkAbroadly has three AI coaches:
+                                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                                <li><strong>Clara:</strong> Career coaching and general preparation</li>
+                                                <li><strong>Sora:</strong> Japanese culture and language</li>
+                                                <li><strong>Arlo:</strong> Korean culture and language</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frontend Tab Content -->
+                    <div id="frontend" class="tab-content">
+                        <div class="success-box">
+                            <strong>Frontend Stack:</strong> Next.js 16 + React 19 + Tailwind CSS 4.1.9 + TypeScript
+                        </div>
+
+                        <div class="accordion">
+                            <!-- Frontend Step 1 -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">1</span>
+                                        Next.js Project Setup
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Create Next.js App</h4>
+
+                                        <div class="command">cd .. (back to root directory)</div>
+                                        <div class="command">npx create-next-app@latest frontend_new</div>
+
+                                        <div class="info-box">
+                                            <strong>During setup, choose:</strong>
+                                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                                <li>✅ TypeScript</li>
+                                                <li>✅ ESLint</li>
+                                                <li>✅ Tailwind CSS</li>
+                                                <li>✅ App Router</li>
+                                                <li>❌ src/ directory (optional)</li>
+                                            </ul>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Install Additional Dependencies</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">bash</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre>cd frontend_new
+
+<span class="comment"># UI Components</span>
+npm install @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-tabs @radix-ui/react-accordion
+
+<span class="comment"># Forms & Validation</span>
+npm install react-hook-form zod @hookform/resolvers
+
+<span class="comment"># Utilities</span>
+npm install clsx tailwind-merge class-variance-authority
+
+<span class="comment"># Markdown & Styling</span>
+npm install react-markdown lucide-react
+
+<span class="comment"># Date Handling</span>
+npm install date-fns</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Project Structure</h4>
+
+                                        <div class="folder-tree">
+                                            <ul>
+                                                <li><span class="folder">frontend_new/</span>
+                                                    <ul>
+                                                        <li><span class="folder">app/</span>
+                                                            <ul>
+                                                                <li><span class="folder">expat-ai/</span>
+                                                                    <ul>
+                                                                        <li><span class="file">page.tsx</span></li>
+                                                                    </ul>
+                                                                </li>
+                                                                <li><span class="folder">auth/</span></li>
+                                                                <li><span class="folder">profile/</span></li>
+                                                                <li><span class="important">layout.tsx</span></li>
+                                                                <li><span class="important">page.tsx</span></li>
+                                                                <li><span class="file">globals.css</span></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><span class="folder">components/</span>
+                                                            <ul>
+                                                                <li><span class="file">ChatArea.tsx</span></li>
+                                                                <li><span class="file">ChatSidebar.tsx</span></li>
+                                                                <li><span class="file">Navbar.tsx</span></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><span class="folder">contexts/</span>
+                                                            <ul>
+                                                                <li><span class="important">AuthContext.tsx</span></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><span class="folder">lib/</span>
+                                                            <ul>
+                                                                <li><span class="important">auth.ts</span></li>
+                                                                <li><span class="file">api.ts</span></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li><span class="file">package.json</span></li>
+                                                        <li><span class="important">.env.local</span></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Frontend Step 2 -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">2</span>
+                                        Authentication Context
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Auth Library</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">lib/auth.ts</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">export interface</span> <span class="variable">User</span> {
+  id: <span class="keyword">string</span>;
+  email: <span class="keyword">string</span>;
+  name: <span class="keyword">string</span>;
+  picture?: <span class="keyword">string</span>;
+  credits: <span class="keyword">number</span>;
+}
+
+<span class="keyword">export const</span> <span class="function">getToken</span> = (): <span class="keyword">string</span> | <span class="keyword">null</span> => {
+  <span class="keyword">if</span> (<span class="keyword">typeof</span> window === <span class="string">"undefined"</span>) <span class="keyword">return null</span>;
+  <span class="keyword">return</span> localStorage.<span class="function">getItem</span>(<span class="string">"token"</span>);
+};
+
+<span class="keyword">export const</span> <span class="function">saveToken</span> = (token: <span class="keyword">string</span>) => {
+  localStorage.<span class="function">setItem</span>(<span class="string">"token"</span>, token);
+};
+
+<span class="keyword">export const</span> <span class="function">removeToken</span> = () => {
+  localStorage.<span class="function">removeItem</span>(<span class="string">"token"</span>);
+  localStorage.<span class="function">removeItem</span>(<span class="string">"user"</span>);
+};
+
+<span class="keyword">export const</span> <span class="function">fetchCurrentUser</span> = <span class="keyword">async</span> (): Promise&lt;User | <span class="keyword">null</span>&gt; => {
+  <span class="keyword">const</span> token = <span class="function">getToken</span>();
+
+  <span class="keyword">if</span> (!token) <span class="keyword">return null</span>;
+
+  <span class="keyword">try</span> {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(
+      <span class="string">`${process.env.NEXT_PUBLIC_API_URL}/auth/me`</span>,
+      {
+        headers: { Authorization: <span class="string">`Bearer ${token}`</span> }
+      }
+    );
+
+    <span class="keyword">if</span> (!response.ok) {
+      <span class="function">removeToken</span>();
+      <span class="keyword">return null</span>;
+    }
+
+    <span class="keyword">const</span> user = <span class="keyword">await</span> response.<span class="function">json</span>();
+    localStorage.<span class="function">setItem</span>(<span class="string">"user"</span>, JSON.<span class="function">stringify</span>(user));
+    <span class="keyword">return</span> user;
+  } <span class="keyword">catch</span> (error) {
+    <span class="function">removeToken</span>();
+    <span class="keyword">return null</span>;
+  }
+};</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Auth Context Provider</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">contexts/AuthContext.tsx (simplified)</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="string">"use client"</span>;
+
+<span class="keyword">import</span> { createContext, useContext, useState, useEffect } <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> { User, getToken, fetchCurrentUser } <span class="keyword">from</span> <span class="string">"@/lib/auth"</span>;
+
+<span class="keyword">interface</span> <span class="variable">AuthContextType</span> {
+  user: User | <span class="keyword">null</span>;
+  isAuthenticated: <span class="keyword">boolean</span>;
+  isLoading: <span class="keyword">boolean</span>;
+  logout: () => <span class="keyword">void</span>;
+  refreshUser: () => Promise&lt;<span class="keyword">void</span>&gt;;
+}
+
+<span class="keyword">const</span> AuthContext = <span class="function">createContext</span>&lt;AuthContextType&gt;(<span class="keyword">undefined</span>!);
+
+<span class="keyword">export const</span> <span class="function">useAuth</span> = () => <span class="function">useContext</span>(AuthContext);
+
+<span class="keyword">export const</span> <span class="function">AuthProvider</span> = ({ children }) => {
+  <span class="keyword">const</span> [user, setUser] = <span class="function">useState</span>&lt;User | <span class="keyword">null</span>&gt;(<span class="keyword">null</span>);
+  <span class="keyword">const</span> [isLoading, setIsLoading] = <span class="function">useState</span>(<span class="keyword">true</span>);
+
+  <span class="function">useEffect</span>(() => {
+    <span class="function">initAuth</span>();
+  }, []);
+
+  <span class="keyword">const</span> <span class="function">initAuth</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">const</span> token = <span class="function">getToken</span>();
+
+    <span class="keyword">if</span> (token) {
+      <span class="keyword">const</span> user = <span class="keyword">await</span> <span class="function">fetchCurrentUser</span>();
+      <span class="function">setUser</span>(user);
+    }
+
+    <span class="function">setIsLoading</span>(<span class="keyword">false</span>);
+  };
+
+  <span class="keyword">const</span> <span class="function">logout</span> = () => {
+    <span class="function">removeToken</span>();
+    <span class="function">setUser</span>(<span class="keyword">null</span>);
+    window.location.href = <span class="string">"/login"</span>;
+  };
+
+  <span class="keyword">return</span> (
+    &lt;AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, logout }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+};</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Wrap App with AuthProvider</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">app/layout.tsx</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="keyword">import</span> { AuthProvider } <span class="keyword">from</span> <span class="string">"@/contexts/AuthContext"</span>;
+
+<span class="keyword">export default function</span> <span class="function">RootLayout</span>({ children }) {
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">html</span> lang=<span class="string">"en"</span>&gt;
+      &lt;<span class="keyword">body</span>&gt;
+        &lt;<span class="variable">AuthProvider</span>&gt;
+          {children}
+        &lt;/<span class="variable">AuthProvider</span>&gt;
+      &lt;/<span class="keyword">body</span>&gt;
+    &lt;/<span class="keyword">html</span>&gt;
+  );
+}</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Frontend Step 3 -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">3</span>
+                                        Chat Interface Components
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Chat Page</h4>
+
+                                        <div class="info-box">
+                                            <strong>Chat Features:</strong>
+                                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                                <li>Real-time messaging with AI</li>
+                                                <li>Markdown rendering for formatted responses</li>
+                                                <li>Session management (create, switch, delete)</li>
+                                                <li>Credit display and tracking</li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">app/expat-ai/page.tsx (simplified)</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="string">"use client"</span>;
+
+<span class="keyword">import</span> { useState } <span class="keyword">from</span> <span class="string">"react"</span>;
+<span class="keyword">import</span> { useAuth } <span class="keyword">from</span> <span class="string">"@/contexts/AuthContext"</span>;
+
+<span class="keyword">export default function</span> <span class="function">ExpatAIPage</span>() {
+  <span class="keyword">const</span> { user } = <span class="function">useAuth</span>();
+  <span class="keyword">const</span> [messages, setMessages] = <span class="function">useState</span>([]);
+  <span class="keyword">const</span> [input, setInput] = <span class="function">useState</span>(<span class="string">""</span>);
+
+  <span class="keyword">const</span> <span class="function">sendMessage</span> = <span class="keyword">async</span> () => {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`${process.env.NEXT_PUBLIC_API_URL}/api/chat`</span>, {
+      method: <span class="string">"POST"</span>,
+      headers: {
+        <span class="string">"Content-Type"</span>: <span class="string">"application/json"</span>,
+        Authorization: <span class="string">`Bearer ${getToken()}`</span>
+      },
+      body: JSON.<span class="function">stringify</span>({
+        message: input,
+        sessionId: currentSession,
+        aiPersona: <span class="string">"clara"</span>
+      })
+    });
+
+    <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function">json</span>();
+
+    <span class="function">setMessages</span>([...messages,
+      { role: <span class="string">"user"</span>, content: input },
+      { role: <span class="string">"assistant"</span>, content: data.message }
+    ]);
+
+    <span class="function">setInput</span>(<span class="string">""</span>);
+  };
+
+  <span class="keyword">return</span> (
+    &lt;<span class="keyword">div</span>&gt;
+      &lt;<span class="keyword">h1</span>&gt;Chat with Clara&lt;/<span class="keyword">h1</span>&gt;
+      &lt;<span class="keyword">p</span>&gt;Credits: {user?.credits}&lt;/<span class="keyword">p</span>&gt;
+
+      {messages.<span class="function">map</span>((msg, i) =&gt; (
+        &lt;<span class="keyword">div</span> key={i}&gt;
+          &lt;<span class="keyword">strong</span>&gt;{msg.role}:&lt;/<span class="keyword">strong</span>&gt; {msg.content}
+        &lt;/<span class="keyword">div</span>&gt;
+      ))}
+
+      &lt;<span class="keyword">input</span>
+        value={input}
+        onChange={e =&gt; <span class="function">setInput</span>(e.target.value)}
+      /&gt;
+      &lt;<span class="keyword">button</span> onClick={sendMessage}&gt;Send&lt;/<span class="keyword">button</span>&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+  );
+}</pre>
+                                        </div>
+
+                                        <div class="success-box">
+                                            <strong>✅ Next Steps:</strong>
+                                            <p>Style with Tailwind CSS, add markdown rendering with react-markdown, and create reusable components for ChatArea and MessageBubble.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Frontend Step 4 -->
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">4</span>
+                                        Environment Configuration
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Frontend Environment Variables</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">.env.local</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre><span class="comment"># Backend API URL</span>
+NEXT_PUBLIC_API_URL=http://localhost:3010
+
+<span class="comment"># Payment Gateway (Midtrans)</span>
+NEXT_PUBLIC_MIDTRANS_CLIENT_KEY=your-midtrans-client-key</pre>
+                                        </div>
+
+                                        <div class="warning-box">
+                                            <strong>Important:</strong>
+                                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                                <li>All public env vars must start with <code>NEXT_PUBLIC_</code></li>
+                                                <li>Never commit .env.local to git</li>
+                                                <li>Create .env.example as template for team</li>
+                                            </ul>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Run Development Server</h4>
+
+                                        <div class="command">npm run dev</div>
+
+                                        <div class="success-box">
+                                            <p>Visit http://localhost:3000 to see your app!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deployment Tab Content -->
+                    <div id="deployment" class="tab-content">
+                        <div class="success-box">
+                            <strong>Deployment Target:</strong> Google Cloud Run (Backend & Frontend)
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">1</span>
+                                        Prepare for Deployment
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Backend Procfile</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">backend/Procfile</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre>web: node dist/server.js</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Frontend Procfile</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">frontend_new/Procfile</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre>web: npm run start</pre>
+                                        </div>
+
+                                        <div class="checklist">
+                                            <h4>Pre-Deployment Checklist:</h4>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>All environment variables configured</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Database connection string updated</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>CORS configured for production URLs</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Google OAuth callback URL updated</span>
+                                            </div>
+                                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                                <div class="checkbox"></div>
+                                                <span>Build succeeds locally</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <h3>
+                                        <span class="step-number">2</span>
+                                        Deploy to Cloud Run
+                                    </h3>
+                                    <span class="accordion-icon">▼</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <h4 style="color: #1e3a8a; margin-bottom: 15px;">Install Google Cloud CLI</h4>
+
+                                        <div class="command">gcloud init</div>
+                                        <div class="command">gcloud auth login</div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Deploy Backend</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">bash</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre>cd backend
+npm run build
+gcloud run deploy workabroadly-backend \
+  --source . \
+  --platform managed \
+  --region asia-southeast1 \
+  --allow-unauthenticated</pre>
+                                        </div>
+
+                                        <h4 style="color: #1e3a8a; margin: 30px 0 15px 0;">Deploy Frontend</h4>
+
+                                        <div class="code-block">
+                                            <div class="code-header">
+                                                <span class="code-language">bash</span>
+                                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                            </div>
+                                            <pre>cd frontend_new
+npm run build
+gcloud run deploy workabroadly-frontend \
+  --source . \
+  --platform managed \
+  --region asia-southeast1 \
+  --allow-unauthenticated</pre>
+                                        </div>
+
+                                        <div class="success-box">
+                                            <strong>🎉 Congratulations!</strong>
+                                            <p>Your app is now live! Cloud Run will provide you with URLs for both services.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testing Checklist -->
+            <section>
+                <h2 class="section-title">
+                    <span>✅</span>
+                    Testing Checklist
+                </h2>
+
+                <div class="checklist">
+                    <h4>Backend Testing:</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Health check endpoint returns 200</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Database connection successful</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Google OAuth login works</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>JWT token generated correctly</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Protected routes require authentication</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Chat API returns AI responses</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Credits deducted after chat</span>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h4>Frontend Testing:</h4>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Login redirects to Google</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>User data appears after login</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Protected pages require login</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Chat messages send successfully</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>AI responses display with markdown</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Credits update in real-time</span>
+                    </div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">
+                        <div class="checkbox"></div>
+                        <span>Logout works correctly</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <h3>WorkAbroadly - Build Guide</h3>
+            <p style="margin-top: 10px; opacity: 0.8;">From Zero to Production</p>
+            <p style="margin-top: 5px; opacity: 0.6; font-size: 0.9em;">Happy Building! 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Accordion toggle
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+
+            // Close all accordions
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(item => item.classList.remove('active'));
+
+            // Open clicked accordion if it wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Checklist toggle
+        function toggleCheck(item) {
+            item.classList.toggle('checked');
+            const checkbox = item.querySelector('.checkbox');
+            if (item.classList.contains('checked')) {
+                checkbox.textContent = '✓';
+            } else {
+                checkbox.textContent = '';
+            }
+        }
+
+        // Copy code
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block');
+            const code = codeBlock.querySelector('pre').textContent;
+            navigator.clipboard.writeText(code);
+
+            button.textContent = 'Copied!';
+            setTimeout(() => {
+                button.textContent = 'Copy';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
